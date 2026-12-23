@@ -1,7 +1,7 @@
 // ============================================================
-// VishvakarmaMatrimony Service Worker — PWA install & offline shell
+// VishwakarmaMatrimony Service Worker — PWA install & offline shell
 // ============================================================
-const CACHE_NAME = 'vishvakarmamatrimony-v1';
+const CACHE_NAME = 'vishwakarmamatrimony-v1';
 const ASSETS = [
   '/',
   '/index.html',

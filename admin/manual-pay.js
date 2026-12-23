@@ -1,4 +1,4 @@
-/* Vishvakarma Admin — Manual Payments (payment mode, QR / UPI / bank details, Telegram, payment attempts) */
+/* Vishwakarma Admin — Manual Payments (payment mode, QR / UPI / bank details, Telegram, payment attempts) */
 (function () {
     'use strict';
     const $ = (s, r = document) => r.querySelector(s);

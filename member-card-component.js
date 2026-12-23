@@ -1,5 +1,5 @@
 /**
- * Unified Member Card Component for VishvakarmaMatrimony
+ * Unified Member Card Component for VishwakarmaMatrimony
  * Matches the exact design from provided image
  */
 

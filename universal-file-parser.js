@@ -578,7 +578,7 @@ class UniversalFileParser {
         const defaultConfig = {
             enabled: false,
             prefix: 'VM',
-            description: 'Vishvakarma Matrimony'
+            description: 'Vishwakarma Matrimony'
         };
 
         // If no config provided, use default

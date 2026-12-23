@@ -1,6 +1,6 @@
 /**
  * navbar-sidebar.js
- * Injects the shared VishvakarmaMatrimony top nav + sidebar into any post-login page.
+ * Injects the shared VishwakarmaMatrimony top nav + sidebar into any post-login page.
  *
  * Usage — add to <body>:
  *   data-active-nav="matches"   (matches | messages | connections | interested | requests | astro | settings)
@@ -80,8 +80,8 @@
                         <i class="fas fa-bars"></i>
                     </button>
                     <a href="home.html" style="display:flex;align-items:center;gap:0.5rem;font-size:1.1rem;font-weight:700;color:#db2777;text-decoration:none;">
-                        <img src="/images/vevaha-logo.png" alt="Vishvakarma" style="width:2.2rem;height:2.2rem;border-radius:50%;">
-                        VishvakarmaMatrimony
+                        <img src="/images/vevaha-logo.png" alt="Vishwakarma" style="width:2.2rem;height:2.2rem;border-radius:50%;">
+                        VishwakarmaMatrimony
                     </a>
                 </div>
                 <!-- Search -->

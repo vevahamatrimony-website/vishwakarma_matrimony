@@ -1,5 +1,5 @@
 /**
- * webrtc-call.js — Pure WebRTC Call Engine for VishvakarmaMatrimony
+ * webrtc-call.js — Pure WebRTC Call Engine for VishwakarmaMatrimony
  * Signaling: HTTP polling via /api/signal/* (no WebSockets needed)
  * Works reliably through any nginx/Hostinger proxy.
  */

@@ -3,7 +3,7 @@ const { supabaseAdmin } = require('../lib/supabase');
 const { requireAuth } = require('../middleware/auth');
 const limits = require('../middleware/limits');
 const siteConfig = require('../config/site');
-const { detectSchemaColumns, applySiteFilter, profileBelongsToSite, getUserPrivacyMetadata, syncUserPrivacyMetadata, applyMediaPrivacyForViewer } = require('../lib/site-isolation');
+const { detectSchemaColumns, applySiteFilter, profileBelongsToSite, getUserPrivacyMetadata, syncUserPrivacyMetadata, applyMediaPrivacyForViewer, isVishwakarmaCommunityCaste } = require('../lib/site-isolation');
 
 // Timeout constants
 const TIMEOUT_MS = {
@@ -38,7 +38,7 @@ router.get('/browse-uploaded', requireAuth, async (req, res) => {
 
         const schema = await detectSchemaColumns(supabaseAdmin);
 
-        // 2. Query for uploaded profiles of opposite gender (site-isolated to Vishvakarma)
+        // 2. Query for uploaded profiles of opposite gender (site-isolated to Vishwakarma)
         // is_managed=true indicates admin-curated profiles
         let query = supabaseAdmin
             .from('profiles')
@@ -357,17 +357,17 @@ router.put('/me', requireAuth, async (req, res) => {
         console.log('[PROFILE UPDATE] userId:', req.userId, '| city received:', req.body.city, '| keys:', Object.keys(updates).join(','));
         PROTECTED.forEach(f => delete updates[f]);
 
-        // Enforce exclusive Vishvakarma community restriction
+        // Enforce exclusive Vishwakarma community restriction
         if (updates.caste !== undefined) {
             const c = String(updates.caste || '').trim().toLowerCase();
-            const allowed = siteConfig.communityRestriction.allowedCastes.some(x => x.toLowerCase() === c) || c.includes('vishwakarma') || c.includes('vishvakarma');
+            const allowed = siteConfig.communityRestriction.allowedCastes.some(x => x.toLowerCase() === c) || isVishwakarmaCommunityCaste(c);
             if (c && !allowed) {
-                return res.status(400).json({ error: 'Vishvakarma Matrimony is exclusively for the Vishvakarma community. Caste cannot be changed.' });
+                return res.status(400).json({ error: 'Vishwakarma Matrimony is exclusively for the Vishwakarma community. Caste cannot be changed.' });
             }
             updates.caste = 'Vishwakarma';
         }
         if (updates.religion !== undefined && String(updates.religion).trim().toLowerCase() !== 'hindu') {
-            return res.status(400).json({ error: 'Religion is restricted to Hindu (Vishvakarma community).' });
+            return res.status(400).json({ error: 'Religion is restricted to Hindu (Vishwakarma community).' });
         }
 
         // Convert string integer fields to actual integers or null

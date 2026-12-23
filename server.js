@@ -33,8 +33,8 @@ const allowedOrigins = [
     process.env.FRONTEND_URL || 'https://www.vishwakarmavevaha.com',
     'https://www.vishwakarmavevaha.com',
     'https://vishwakarmavevaha.com',
-    'https://www.vishvakarmamatrimony.com',
-    'https://vishvakarmamatrimony.com',
+    'https://vishwakarmavevaha.com',
+    'https://vishwakarmavevaha.com',
     'http://localhost:3000',
     'http://127.0.0.1:3000',
     'http://localhost:3001',
@@ -96,10 +96,10 @@ app.use((req, res, next) => {
 app.get('/health', (req, res) => {
     res.json({
         status: 'OK',
-        service: 'Vishvakarma Matrimony API',
+        service: 'Vishwakarma Matrimony API',
         site_key: siteConfig.siteKey,
         site_name: siteConfig.siteName,
-        community_restriction: 'Vishvakarma',
+        community_restriction: 'Vishwakarma',
         version: '1.0.0',
         timestamp: new Date().toISOString(),
         supabase_url: process.env.SUPABASE_URL ? '✅ configured' : '❌ missing'
@@ -161,7 +161,7 @@ app.post('/ai/clear-session', clearChatSession);
 app.get('/ai/health', (req, res) => {
     res.json({ 
         status: 'OK', 
-        service: 'Vishvakarma AI', 
+        service: 'Vishwakarma AI', 
         gemini_enabled: !!(process.env.GEMINI_API_KEY || process.env.GOOGLE_GEMINI_API_KEY),
         fallback_active: true
     });
@@ -225,10 +225,10 @@ const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
     console.log(`
 ╔══════════════════════════════════════════╗
-║   VishvakarmaMatrimony API Server             ║
+║   VishwakarmaMatrimony API Server             ║
 ║   Port   : ${PORT}                          ║
 ║   Mode   : ${process.env.NODE_ENV || 'development'}                  ║
-║   Health : https://www.vishvakarmamatrimony.com/health ║
+║   Health : https://vishwakarmavevaha.com/health ║
 ╚══════════════════════════════════════════╝
     `);
 });

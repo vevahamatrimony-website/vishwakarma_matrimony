@@ -158,12 +158,12 @@ router.post('/login', async (req, res) => {
         let userObj = null;
 
         // 1. Primary Owner Account Check
-        const isOwnerUsername = usernameInput === 'vevaha' || usernameInput === 'owner' || usernameInput === 'admin' || usernameInput === 'owner@vishvakarmamatrimony.com';
+        const isOwnerUsername = usernameInput === 'vevaha' || usernameInput === 'owner' || usernameInput === 'admin' || usernameInput === 'owner@vishwakarmavevaha.com' || usernameInput === 'owner@vishvakarmamatrimony.com';
         const isOwnerPassword = passwordInput === 'Vevaha@2026' || (process.env.ADMIN_PASSWORD && passwordInput === process.env.ADMIN_PASSWORD);
         if (isOwnerUsername && isOwnerPassword) {
             userObj = {
                 id: 'owner-root',
-                email: 'owner@vishvakarmamatrimony.com',
+                email: 'owner@vishwakarmavevaha.com',
                 username: 'vevaha',
                 name: 'Owner',
                 role: 'owner'
@@ -1504,7 +1504,7 @@ router.post('/ledger/razorpay/:id/record', requireAdmin, (req, res) => res.json(
 let MANUAL_PAY_SETTINGS = loadJson('manual_pay_settings.json', {
     mode: 'gateway',
     upi_id: 'vevaha@okaxis',
-    account_name: 'Vishvakarma Matrimony',
+    account_name: 'Vishwakarma Matrimony',
     qr_url: '/images/vevaha-logo.png',
     instructions: 'Scan QR or pay via UPI, then upload receipt.',
     telegram_recipients: []

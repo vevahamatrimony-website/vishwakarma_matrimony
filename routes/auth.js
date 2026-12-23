@@ -12,15 +12,16 @@ const {
     profileBelongsToSite,
     generateSiteMemberId,
     sanitizeProfilePayloadForSchema,
-    syncUserPrivacyMetadata
+    syncUserPrivacyMetadata,
+    isVishwakarmaCommunityCaste
 } = require('../lib/site-isolation');
 
-function isAllowedVishvakarmaCaste(val) {
+function isAllowedVishwakarmaCaste(val) {
     if (!val) return true; // defaults to Vishwakarma
     const clean = String(val).trim().toLowerCase();
     if (!clean) return true;
     return siteConfig.communityRestriction.allowedCastes.some(c => c.toLowerCase() === clean) ||
-           clean.includes('vishwakarma') || clean.includes('vishvakarma') || clean.includes('viswakarma');
+           isVishwakarmaCommunityCaste(clean);
 }
 
 // ══════════════════════════════════════════════════════════════
@@ -34,7 +35,7 @@ const transporter = nodemailer.createTransport({
     port: process.env.SMTP_PORT || 587,
     secure: process.env.SMTP_PORT == 465, // true for 465, false for 587 and others
     auth: {
-        user: process.env.SMTP_USER || 'support@vishvakarmamatrimony.com',
+        user: process.env.SMTP_USER || 'support@vishwakarmavevaha.com',
         pass: process.env.SMTP_PASS || ''
     },
     logger: true, // Log to console
@@ -55,7 +56,7 @@ async function sendEmailWithTimeout(mailOptions, timeoutMs = 15000) {
 
 // Helper to construct absolute redirect URLs with proper protocol
 function getRedirectUrl(page) {
-    let frontendUrl = process.env.FRONTEND_URL || 'https://www.vishvakarmamatrimony.com';
+    let frontendUrl = process.env.FRONTEND_URL || 'https://vishwakarmavevaha.com';
     if (!frontendUrl.startsWith('http://') && !frontendUrl.startsWith('https://')) {
         frontendUrl = 'https://' + frontendUrl;
     }
@@ -82,13 +83,13 @@ router.post('/send-otp', async (req, res) => {
         setTimeout(() => otpCache.delete(email.toLowerCase()), 15 * 60000 + 5000);
 
         const mailOptions = {
-            from: `"Vishvakarma Matrimony" <${process.env.SMTP_USER || 'support@vishvakarmamatrimony.com'}>`,
+            from: `"Vishwakarma Matrimony" <${process.env.SMTP_USER || 'support@vishwakarmavevaha.com'}>`,
             to: email,
-            subject: 'Your Vishvakarma Matrimony Verification Code',
+            subject: 'Your Vishwakarma Matrimony Verification Code',
             html: `
             <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden;">
                 <div style="background-color: #db2777; padding: 20px; text-align: center;">
-                    <h1 style="color: white; margin: 0; font-size: 24px;">Vishvakarma Matrimony</h1>
+                    <h1 style="color: white; margin: 0; font-size: 24px;">Vishwakarma Matrimony</h1>
                 </div>
                 <div style="padding: 30px; background-color: #ffffff;">
                     <h2 style="color: #1f2937; margin-top: 0;">Email Verification</h2>
@@ -407,11 +408,11 @@ router.post('/login-mobile-otp', async (req, res) => {
         }
 
         if (!profile) {
-            return res.status(404).json({ error: 'No Vishvakarma Matrimony account found with this mobile number. Please register first.' });
+            return res.status(404).json({ error: 'No Vishwakarma Matrimony account found with this mobile number. Please register first.' });
         }
 
         if (!profileBelongsToSite(profile, siteConfig.siteKey)) {
-            return res.status(403).json({ error: 'This account is not registered on Vishvakarma Matrimony.' });
+            return res.status(403).json({ error: 'This account is not registered on Vishwakarma Matrimony.' });
         }
 
         if (profile.is_blocked) {
@@ -511,17 +512,17 @@ router.post('/register', async (req, res) => {
             return res.status(400).json({ error: 'full_name, email, and password are required' });
         }
 
-        // Enforce exclusive Vishvakarma community restriction
+        // Enforce exclusive Vishwakarma community restriction
         const requestedCaste = req.body.caste || req.body.casteOther;
-        if (requestedCaste && !isAllowedVishvakarmaCaste(requestedCaste)) {
+        if (requestedCaste && !isAllowedVishwakarmaCaste(requestedCaste)) {
             return res.status(400).json({
-                error: 'Vishvakarma Matrimony is exclusively for members of the Vishvakarma community.'
+                error: 'Vishwakarma Matrimony is exclusively for members of the Vishwakarma community.'
             });
         }
         const requestedReligion = req.body.religion ? String(req.body.religion).trim().toLowerCase() : 'hindu';
         if (requestedReligion && requestedReligion !== 'hindu') {
             return res.status(400).json({
-                error: 'Vishvakarma Matrimony registration is restricted to the Hindu Vishvakarma community.'
+                error: 'Vishwakarma Matrimony registration is restricted to the Hindu Vishwakarma community.'
             });
         }
 
@@ -751,13 +752,13 @@ router.post('/register', async (req, res) => {
             }
         }
 
-        // Ensure Vishvakarma community & subcaste normalization
+        // Ensure Vishwakarma community & subcaste normalization
         profileInsert.religion = 'Hindu';
         profileInsert.caste = 'Vishwakarma';
-        if (req.body.subcaste === 'Other Vishvakarma Sub-caste' && req.body.subcasteOther) {
+        if ((req.body.subcaste === 'Other Vishwakarma Sub-caste' || req.body.subcaste === 'Other Vishwakarma Sub-caste') && req.body.subcasteOther) {
             profileInsert.subcaste = String(req.body.subcasteOther).trim();
         }
-        if (profileInsert.preferred_caste && !['any-caste', 'same-caste'].includes(profileInsert.preferred_caste) && !isAllowedVishvakarmaCaste(profileInsert.preferred_caste)) {
+        if (profileInsert.preferred_caste && !['any-caste', 'same-caste'].includes(profileInsert.preferred_caste) && !isAllowedVishwakarmaCaste(profileInsert.preferred_caste)) {
             profileInsert.preferred_caste = 'Vishwakarma';
         }
         if (!profileInsert.preferred_caste) {
@@ -924,7 +925,7 @@ router.post('/login', async (req, res) => {
         }
 
         if (!profileBelongsToSite(profile, siteConfig.siteKey)) {
-            return res.status(403).json({ error: 'This account is not registered on Vishvakarma Matrimony.' });
+            return res.status(403).json({ error: 'This account is not registered on Vishwakarma Matrimony.' });
         }
 
         if (profile.is_blocked) {

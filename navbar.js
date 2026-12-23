@@ -1,12 +1,12 @@
 
 // ========================================
-// VISHVAKARMA MATRIMONY - SHARED NAVBAR COMPONENT
+// VISHWAKARMA MATRIMONY - SHARED NAVBAR COMPONENT
 // Dynamically renders navbar based on auth state
 // ========================================
 
 const NAVBAR_CONFIG = {
     LOGO_SRC: 'images/vevaha-logo.png',
-    BRAND_NAME: 'VishvakarmaMatrimony',
+    BRAND_NAME: 'VishwakarmaMatrimony',
     PUBLIC_LINKS: [
         { href: 'index.html', label: 'Home', labelTa: 'முகப்பு' },
         { href: 'register.html', label: 'Register', labelTa: 'பதிவு' },

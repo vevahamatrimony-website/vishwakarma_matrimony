@@ -1,5 +1,5 @@
 /**
- * VishvakarmaMatrimony — Frontend API Client
+ * VishwakarmaMatrimony — Frontend API Client
  * Connects frontend pages to the Node.js backend at port 3000
  */
 (function () {
@@ -252,7 +252,7 @@
     window.VMAuth = Auth;
     window.VMAPI_BASE = API_BASE;
 
-    console.log('✅ VishvakarmaMatrimony API client ready · backend:', API_BASE);
+    console.log('✅ VishwakarmaMatrimony API client ready · backend:', API_BASE);
 
     // ── Global Navbar UI Updater ─────────────────────────────────
     function syncGlobalNavbar() {

@@ -1,19 +1,23 @@
 /**
- * Site Identity & Rules Configuration — Vishvakarma Matrimony
+ * Site Identity & Rules Configuration — Vishwakarma Matrimony
  */
 module.exports = {
     siteKey: process.env.SITE_KEY || 'vishvakarma',
-    siteName: process.env.SITE_NAME || 'Vishvakarma Matrimony',
-    shortName: 'VishvakarmaMatrimony',
+    siteName: process.env.SITE_NAME || 'Vishwakarma Matrimony',
+    shortName: 'VishwakarmaMatrimony',
     domain: process.env.FRONTEND_URL || 'https://www.vishwakarmavevaha.com',
     memberIdPrefix: process.env.MEMBER_ID_PREFIX || 'VK',
-    supportEmail: process.env.SMTP_USER || 'support@vishvakarmamatrimony.com',
+    supportEmail: process.env.SMTP_USER || 'support@vishwakarmavevaha.com',
     supportPhone: process.env.SUPPORT_PHONE || '+91 9487161672',
     communityRestriction: {
         enabled: true,
         requiredReligion: 'Hindu',
         requiredCaste: 'Vishwakarma',
-        allowedCastes: ['Vishwakarma', 'Vishvakarma', 'Viswakarma', 'Viswabrahmin', 'Vishwakarma Brahmin'],
+        allowedCastes: [
+            'Vishwakarma', 'Vishvakarma', 'Viswakarma',
+            'Vishwagarma', 'Viswagarma', 'Vishvagarma',
+            'Viswabrahmin', 'Vishwabrahmin', 'Vishwakarma Brahmin', 'Kammalar'
+        ],
         subcastes: [
             'Asari (Viswakarma)',
             'Aachari',
@@ -34,7 +38,7 @@ module.exports = {
             'Vadrangi / Vadla',
             'Kamsala',
             'Pattar',
-            'Other Vishvakarma Sub-caste'
+            'Other Vishwakarma Sub-caste'
         ]
     },
     remarriageRules: {

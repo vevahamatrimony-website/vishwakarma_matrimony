@@ -1,6 +1,6 @@
 const fs = require('fs');
 
-const pPath = 'd:/vishvakarmamatrimony-website/routes/profile.js';
+const pPath = 'd:/vishwakarmamatrimony-website/routes/profile.js';
 let pText = fs.readFileSync(pPath, 'utf8');
 
 const importLimits = `

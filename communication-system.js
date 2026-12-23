@@ -1,6 +1,6 @@
 
 <line_number>1</line_number>
-// Communication System for VishvakarmaMatrimony
+// Communication System for VishwakarmaMatrimony
 // Handles messaging, voice calls, and video calls with plan-based restrictions
 
 class CommunicationSystem {

@@ -10,7 +10,7 @@ const transporter = nodemailer.createTransport({
     port: parseInt(process.env.SMTP_PORT) || 587,
     secure: false, // true for 465, false for other ports
     auth: {
-        user: process.env.SMTP_USER || 'support@vishvakarmamatrimony.com',
+        user: process.env.SMTP_USER || 'support@vishwakarmavevaha.com',
         pass: process.env.SMTP_PASS || 'pukarnpinerikljy'
     }
 });
@@ -83,8 +83,8 @@ router.post('/', async (req, res) => {
         // 2. Send Email Notification via Nodemailer
         try {
             const mailOptions = {
-                from: `"VishvakarmaMatrimony Website" <${process.env.SMTP_USER || 'support@vishvakarmamatrimony.com'}>`,
-                to: process.env.SMTP_USER || 'support@vishvakarmamatrimony.com', // Send to self
+                from: `"VishwakarmaMatrimony Website" <${process.env.SMTP_USER || 'support@vishwakarmavevaha.com'}>`,
+                to: process.env.SMTP_USER || 'support@vishwakarmavevaha.com', // Send to self
                 replyTo: email, // If admin hits "reply", it goes to the customer
                 subject: `New Contact Query: ${subject}`,
                 html: `
@@ -99,7 +99,7 @@ router.post('/', async (req, res) => {
                             <strong>Message:</strong><br><br>
                             ${message}
                         </div>
-                        <p style="font-size: 12px; color: #777; margin-top: 30px;">This email was sent automatically from the VishvakarmaMatrimony Contact Form.</p>
+                        <p style="font-size: 12px; color: #777; margin-top: 30px;">This email was sent automatically from the VishwakarmaMatrimony Contact Form.</p>
                     </div>
                 `
             };

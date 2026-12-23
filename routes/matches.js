@@ -33,7 +33,7 @@ function calculateMatchScore(user, target) {
         mother_tongue: 10
     };
 
-    // 1. Caste & Sub-caste (25%) — Vishvakarma community match + sub-caste alignment
+    // 1. Caste & Sub-caste (25%) — Vishwakarma community match + sub-caste alignment
     if (user.subcaste && target.subcaste && target.subcaste.toLowerCase() === user.subcaste.toLowerCase()) {
         score += weights.caste;
     } else if (target.caste && user.caste && target.caste.toLowerCase() === user.caste.toLowerCase()) {
@@ -116,7 +116,7 @@ router.get('/recommended', requireAuth, async (req, res) => {
             else if (g === 'female' || g.includes('female')) targetGender = 'Male';
         }
 
-        // 3. Build Query (strictly scoped to Vishvakarma Matrimony)
+        // 3. Build Query (strictly scoped to Vishwakarma Matrimony)
         const schema = await detectSchemaColumns(supabaseAdmin);
         let query = supabaseAdmin
             .from('profiles')

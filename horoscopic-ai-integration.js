@@ -17,9 +17,9 @@ class HoroscopicAIIntegration {
         console.log(`🔮 Detecting Horoscopic API endpoint - Hostname: ${hostname}`);
 
         // Production domain (Hostinger)
-        if (hostname === 'vishvakarmamatrimony.com' ||
-            hostname === 'www.vishvakarmamatrimony.com' ||
-            hostname.includes('vishvakarmamatrimony.com')) {
+        if (hostname === 'vishwakarmavevaha.com' ||
+            hostname === 'vishwakarmavevaha.com' ||
+            hostname.includes('vishwakarmavevaha.com')) {
             return `${protocol}//${hostname}`;
         }
 
