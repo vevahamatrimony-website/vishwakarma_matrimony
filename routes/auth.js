@@ -35,7 +35,7 @@ const transporter = nodemailer.createTransport({
     port: process.env.SMTP_PORT || 587,
     secure: process.env.SMTP_PORT == 465, // true for 465, false for 587 and others
     auth: {
-        user: process.env.SMTP_USER || 'support@vishwakarmavevaha.com',
+        user: process.env.SMTP_USER || 'vevahamatrimonydb@gmail.com',
         pass: process.env.SMTP_PASS || ''
     },
     logger: true, // Log to console
@@ -83,7 +83,7 @@ router.post('/send-otp', async (req, res) => {
         setTimeout(() => otpCache.delete(email.toLowerCase()), 15 * 60000 + 5000);
 
         const mailOptions = {
-            from: `"Vishwakarma Matrimony" <${process.env.SMTP_USER || 'support@vishwakarmavevaha.com'}>`,
+            from: `"Vishwakarma Matrimony" <${process.env.SMTP_USER || 'vevahamatrimonydb@gmail.com'}>`,
             to: email,
             subject: 'Your Vishwakarma Matrimony Verification Code',
             html: `

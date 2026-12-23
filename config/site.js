@@ -7,7 +7,7 @@ module.exports = {
     shortName: 'VishwakarmaMatrimony',
     domain: process.env.FRONTEND_URL || 'https://www.vishwakarmavevaha.com',
     memberIdPrefix: process.env.MEMBER_ID_PREFIX || 'VK',
-    supportEmail: process.env.SMTP_USER || 'support@vishwakarmavevaha.com',
+    supportEmail: process.env.SMTP_USER || 'vevahamatrimonydb@gmail.com',
     supportPhone: process.env.SUPPORT_PHONE || '+91 9487161672',
     communityRestriction: {
         enabled: true,
