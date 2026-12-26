@@ -1120,7 +1120,9 @@
             ['membership_status', 'Membership status', 'select', opts(['active', 'Active'], ['expired', 'Expired'])]]],
         ['Visibility', [
             ['profile_visibility', 'Profile visibility', 'select', opts(['public', 'Visible in search'], ['hidden', 'Hidden'])],
-            ['is_managed', 'Managed by admin', 'select', YESNO], ['is_manually_online', 'Show as online', 'select', YESNO]]]
+            ['is_managed', 'Managed by admin', 'select', YESNO], ['is_manually_online', 'Show as online', 'select', YESNO],
+            ['show_on_vevaha', 'Also show on Vevaha Matrimony', 'select', YESNO],
+            ['show_on_remarriage', 'Also show on Vevaha Marumanam', 'select', YESNO]]]
     ];
     const OFFLINE_FORM = [
         ['Basic details', [['full_name', 'Full name *', 'text', null, true], ['gender', 'Gender', 'select', opts('', 'Male', 'Female')],
@@ -1407,6 +1409,20 @@
             if (casteEl) initial.caste = casteEl.value;
             if (relEl) initial.religion = relEl.value;
         }
+        if (source === 'live') {
+            const msEl = form.elements.marital_status, shRm = form.elements.show_on_remarriage;
+            const syncCrossVk = () => {
+                if (shRm && shRm.closest('.field')) {
+                    const msVal = String((msEl && msEl.value) || p.marital_status || '').toLowerCase();
+                    const isRem = !!msVal && !msVal.includes('never') && /divorc|widow|awaiting|ongoing/.test(msVal);
+                    shRm.closest('.field').hidden = !isRem;
+                    if (!isRem) shRm.value = 'false';
+                }
+            };
+            syncCrossVk();
+            if (shRm) initial.show_on_remarriage = shRm.value;
+            if (msEl) msEl.addEventListener('change', syncCrossVk);
+        }
         // Choosing a plan fills in the expiry date from that package's validity period
         if (source === 'live' && form.elements.plan_name && form.elements.plan_expiry_date) {
             const planEl = form.elements.plan_name, expEl = form.elements.plan_expiry_date, statusEl = form.elements.membership_status;
@@ -1601,7 +1617,7 @@
             });
             if (body.subcaste === 'Other' && body.subcaste_other) body.subcaste = body.subcaste_other;
             delete body.subcaste_other;
-            ['hide_photo', 'hide_horoscope', 'is_managed', 'is_manually_online', 'preferred_match_horoscope', 'preferred_star_match'].forEach(k => { if (k in body) body[k] = body[k] === 'true'; });
+            ['hide_photo', 'hide_horoscope', 'is_managed', 'is_manually_online', 'preferred_match_horoscope', 'preferred_star_match', 'show_on_vevaha', 'show_on_remarriage'].forEach(k => { if (k in body) body[k] = body[k] === 'true'; });
             if (!isEdit) ['preferred_match_horoscope', 'preferred_star_match'].forEach(k => { if (body[k] === false) delete body[k]; }); // unticked = nothing to save
             const file = form.elements.photo.files[0];
             if (file && file.size > 5 * 1024 * 1024) {

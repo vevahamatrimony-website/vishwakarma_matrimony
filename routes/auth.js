@@ -13,6 +13,7 @@ const {
     generateSiteMemberId,
     sanitizeProfilePayloadForSchema,
     syncUserPrivacyMetadata,
+    normalizeSharedSites,
     isVishwakarmaCommunityCaste
 } = require('../lib/site-isolation');
 
@@ -792,11 +793,17 @@ router.post('/register', async (req, res) => {
         const userHideHoroscope = !!profileInsert.hide_horoscope;
         profileInsert.hide_photo = true;
         profileInsert.hide_horoscope = true;
+        const sharedSites = normalizeSharedSites(req.body, siteConfig.siteKey, {
+            caste: profileInsert.caste,
+            marital_status: profileInsert.marital_status
+        });
         await syncUserPrivacyMetadata(supabaseAdmin, userId, {
             user_hide_photo: userHidePhoto,
             user_hide_horoscope: userHideHoroscope,
             photo_verified: false,
-            horoscope_verified: false
+            horoscope_verified: false,
+            shared_sites: sharedSites,
+            site_key: siteConfig.siteKey
         });
 
         // 2. Insert profile row — admin client bypasses RLS
