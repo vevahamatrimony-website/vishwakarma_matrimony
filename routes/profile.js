@@ -3,7 +3,7 @@ const { supabaseAdmin } = require('../lib/supabase');
 const { requireAuth } = require('../middleware/auth');
 const limits = require('../middleware/limits');
 const siteConfig = require('../config/site');
-const { detectSchemaColumns, applySiteFilter, getCrossSiteSharingContext, profileBelongsToSite, getUserPrivacyMetadata, syncUserPrivacyMetadata, normalizeSharedSites, getSharedSitesFromMeta, applyMediaPrivacyForViewer, isVishwakarmaCommunityCaste } = require('../lib/site-isolation');
+const { detectSchemaColumns, applySiteFilter, getCrossSiteSharingContext, profileBelongsToSite, getUserPrivacyMetadata, syncUserPrivacyMetadata, normalizeSharedSites, getSharedSitesFromMeta, applyMediaPrivacyForViewer, isVishwakarmaCommunityCaste, attachOnboardingFlags } = require('../lib/site-isolation');
 
 // Timeout constants
 const TIMEOUT_MS = {
@@ -341,6 +341,7 @@ router.get('/me', requireAuth, async (req, res) => {
         data.missing_fields = completionFields.filter(f => !data[f]).map(f => f.replace(/_/g, ' '));
         const myMeta = await getUserPrivacyMetadata(supabaseAdmin, req.userId);
         data.shared_sites = getSharedSitesFromMeta(myMeta, data);
+        Object.assign(data, attachOnboardingFlags(data, myMeta));
 
         res.set('Cache-Control', 'no-cache, no-store, must-revalidate');
         res.set('Pragma', 'no-cache');
