@@ -1,4 +1,4 @@
-// Mobile optimization script for VishwakarmaVevahaMatrimony
+// Mobile optimization script for Vishwakarma Vevaha Matrimony
 console.log('📱 Mobile optimization script loaded');
 
 // Detect mobile devices

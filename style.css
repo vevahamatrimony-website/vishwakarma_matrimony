@@ -1726,11 +1726,19 @@ input[list]::-webkit-calendar-picker-indicator {
     }
 }
 
-/* Fix for very wide screens */
+/* Full-width navigation on wide desktop screens so brand stays left-aligned with generous link spacing */
 @media (min-width: 1280px) {
     nav .w-full {
-        max-width: 1280px !important;
-        margin: 0 auto !important;
+        max-width: 100% !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 1.25rem !important;
+    }
+}
+
+@media (min-width: 769px) {
+    nav .flex.justify-between {
+        gap: 1.5rem !important;
     }
 }
 
@@ -3232,7 +3240,7 @@ ol li {
         white-space: nowrap !important;
         display: inline-flex !important;
         align-items: center !important;
-        font-size: clamp(0.85rem, 3.9vw, 1.18rem) !important;
+        font-size: clamp(0.8rem, 3.7vw, 1.12rem) !important;
         font-weight: 700 !important;
         letter-spacing: -0.01em !important;
         color: #db2777 !important;

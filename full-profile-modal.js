@@ -1,5 +1,5 @@
 /**
- * Full Profile Modal Component for VishwakarmaVevahaMatrimony
+ * Full Profile Modal Component for Vishwakarma Vevaha Matrimony
  * - FIXED: UI Visibility & Scrolling
  * - NEW: Gated View (Blur details until Interest is sent)
  * - NEW: Full Data Integration (Family, Physical, Lifestyle)

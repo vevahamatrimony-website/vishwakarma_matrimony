@@ -1,6 +1,6 @@
 
 /**
- * Global Settings Manager for VishwakarmaVevahaMatrimony Website
+ * Global Settings Manager for Vishwakarma Vevaha Matrimony Website
  * Handles language switching and theme management across all pages
  */
 
@@ -76,51 +76,51 @@ class VevahaGlobalSettings {
     updatePageTitle(language) {
         const pageTitleMap = {
             'index.html': {
-                en: 'VishwakarmaVevahaMatrimony - Find Your Perfect Life Partner',
+                en: 'Vishwakarma Vevaha Matrimony - Find Your Perfect Life Partner',
                 ta: 'வேவாகாமேட்ரிமோனி - உங்கள் சரியான வாழ்க்கை துணையைக் கண்டறியுங்கள்'
             },
             'about.html': {
-                en: 'About Us - VishwakarmaVevahaMatrimony',
+                en: 'About Us - Vishwakarma Vevaha Matrimony',
                 ta: 'எங்களைப் பற்றி - வேவாகாமேட்ரிமோனி'
             },
             'contact.html': {
-                en: 'Contact Us - VishwakarmaVevahaMatrimony',
+                en: 'Contact Us - Vishwakarma Vevaha Matrimony',
                 ta: 'எங்களைத் தொடர்பு கொள்ளுங்கள் - வேவாகாமேட்ரிமோனி'
             },
             'membership.html': {
-                en: 'Membership Plans - VishwakarmaVevahaMatrimony',
+                en: 'Membership Plans - Vishwakarma Vevaha Matrimony',
                 ta: 'உறுப்பினர் திட்டங்கள் - வேவாகாமேட்ரிமோனி'
             },
             'settings.html': {
-                en: 'Your Settings - VishwakarmaVevahaMatrimony',
+                en: 'Your Settings - Vishwakarma Vevaha Matrimony',
                 ta: 'உங்கள் அமைப்புகள் - வேவாகாமேட்ரிமோனி'
             },
             'faq.html': {
-                en: 'Frequently Asked Questions - VishwakarmaVevahaMatrimony',
+                en: 'Frequently Asked Questions - Vishwakarma Vevaha Matrimony',
                 ta: 'அடிக்கடி கேட்கப்படும் கேள்விகள் - வேவாகாமேட்ரிமோனி'
             },
             'register.html': {
-                en: 'Register - VishwakarmaVevahaMatrimony',
+                en: 'Register - Vishwakarma Vevaha Matrimony',
                 ta: 'பதிவு செய்யுங்கள் - வேவாகாமேட்ரிமோனி'
             },
             'terms.html': {
-                en: 'Terms & Conditions - VishwakarmaVevahaMatrimony',
+                en: 'Terms & Conditions - Vishwakarma Vevaha Matrimony',
                 ta: 'விதிமுறைகள் மற்றும் நிபந்தனைகள் - வேவாகாமேட்ரிமோனி'
             },
             'privacy-policy.html': {
-                en: 'Privacy Policy - VishwakarmaVevahaMatrimony',
+                en: 'Privacy Policy - Vishwakarma Vevaha Matrimony',
                 ta: 'தனியுரிமைக் கொள்கை - வேவாகாமேட்ரிமோனி'
             },
             'help-center.html': {
-                en: 'Help Center - VishwakarmaVevahaMatrimony',
+                en: 'Help Center - Vishwakarma Vevaha Matrimony',
                 ta: 'உதவி மையம் - வேவாகாமேட்ரிமோனி'
             },
             'safety-tips.html': {
-                en: 'Safety Tips - VishwakarmaVevahaMatrimony',
+                en: 'Safety Tips - Vishwakarma Vevaha Matrimony',
                 ta: 'பாதுகாப்பு குறிப்புகள் - வேவாகாமேட்ரிமோனி'
             },
             'active-members.html': {
-                en: 'Active Members - VishwakarmaVevahaMatrimony',
+                en: 'Active Members - Vishwakarma Vevaha Matrimony',
                 ta: 'செயலில் உள்ள உறுப்பினர்கள் - வேவாகாமேட்ரிமோனி'
             }
         };

@@ -1,6 +1,6 @@
 /**
  * navbar-sidebar.js
- * Injects the shared VishwakarmaVevahaMatrimony top nav + sidebar into any post-login page.
+ * Injects the shared Vishwakarma Vevaha Matrimony top nav + sidebar into any post-login page.
  *
  * Usage — add to <body>:
  *   data-active-nav="matches"   (matches | messages | connections | interested | requests | astro | settings)
@@ -73,7 +73,7 @@
     function buildNav() {
         return `
         <nav id="vm_topNav" style="position:fixed;top:0;left:0;right:0;z-index:50;background:#fff;border-bottom:1px solid #f3f4f6;box-shadow:0 1px 4px rgba(0,0,0,0.06);">
-            <div style="max-width:80rem;margin:0 auto;padding:0 1rem;height:4rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;">
+            <div style="width:100%;margin:0;padding:0 1.25rem;height:4rem;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;">
                 <!-- Logo + hamburger -->
                 <div style="display:flex;align-items:center;gap:0.75rem;">
                     <button id="vm_sidebarToggle" style="display:none;background:none;border:none;cursor:pointer;color:#475569;font-size:1.25rem;" aria-label="Open navigation">
@@ -81,7 +81,7 @@
                     </button>
                     <a href="home.html" style="display:flex;align-items:center;gap:0.5rem;font-size:1.1rem;font-weight:700;color:#db2777;text-decoration:none;">
                         <img src="/images/vevaha-logo.png" alt="Vishwakarma" style="width:2.2rem;height:2.2rem;border-radius:50%;">
-                        VishwakarmaVevahaMatrimony
+                        Vishwakarma Vevaha Matrimony
                     </a>
                 </div>
                 <!-- Search -->

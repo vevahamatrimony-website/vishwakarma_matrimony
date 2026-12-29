@@ -4,7 +4,7 @@
 module.exports = {
     siteKey: process.env.SITE_KEY || 'vishvakarma',
     siteName: process.env.SITE_NAME || 'Vishwakarma Matrimony',
-    shortName: 'VishwakarmaVevahaMatrimony',
+    shortName: 'Vishwakarma Vevaha Matrimony',
     domain: process.env.FRONTEND_URL || 'https://www.vishwakarmavevaha.com',
     memberIdPrefix: process.env.MEMBER_ID_PREFIX || 'VK',
     supportEmail: process.env.SMTP_USER || 'vevahamatrimonydb@gmail.com',

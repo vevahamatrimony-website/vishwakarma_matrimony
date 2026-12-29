@@ -6,7 +6,7 @@
 
 const NAVBAR_CONFIG = {
     LOGO_SRC: 'images/vevaha-logo.png',
-    BRAND_NAME: 'VishwakarmaVevahaMatrimony',
+    BRAND_NAME: 'Vishwakarma Vevaha Matrimony',
     PUBLIC_LINKS: [
         { href: 'index.html', label: 'Home', labelTa: 'முகப்பு' },
         { href: 'register.html', label: 'Register', labelTa: 'பதிவு' },
