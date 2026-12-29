@@ -1,4 +1,4 @@
-// Search functionality for VishwakarmaMatrimony
+// Search functionality for VishwakarmaVevahaMatrimony
 class SearchManager {
     constructor() {
         this.recentSearches = this.loadRecentSearches();

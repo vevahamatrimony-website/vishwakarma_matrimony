@@ -4,7 +4,7 @@ const GEMINI_ENDPOINT = `https://generativelanguage.googleapis.com/v1beta/models
 const DEFAULT_LANGUAGE = 'en';
 const MAX_HISTORY_ITEMS = 6;
 
-const SITE_KNOWLEDGE = `VishwakarmaMatrimony quick facts:
+const SITE_KNOWLEDGE = `VishwakarmaVevahaMatrimony quick facts:
 - Official website: https://vishwakarmavevaha.com
 - Business Hours: 10:00 AM to 06:00 PM (Monday to Saturday).
 - Support: +91 9487161672 | vevahamatrimonydb@gmail.com
@@ -132,7 +132,7 @@ const QUICK_LINKS = [
     },
 ];
 
-const VEVAHA_SYSTEM_CONTEXT = `You are VEVAHA AI, the official virtual assistant of VishwakarmaMatrimony, a South Indian matchmaking platform for Tamil families.
+const VEVAHA_SYSTEM_CONTEXT = `You are VEVAHA AI, the official virtual assistant of VishwakarmaVevahaMatrimony, a South Indian matchmaking platform for Tamil families.
 
 Mission:
 - Guide brides, grooms, and parents through registration, profile curation, match discovery, and respectful communication.
@@ -503,7 +503,7 @@ async function getConversationStarters(req, res) {
     res.json({
         success: true,
         starters: [
-            'How do I create and verify a VishwakarmaMatrimony profile?',
+            'How do I create and verify a VishwakarmaVevahaMatrimony profile?',
             'Explain the Silver, Gold, Diamond, and VIP memberships.',
             'How can parents shortlist and share profiles respectfully?',
             'What safety checks protect brides and grooms?',

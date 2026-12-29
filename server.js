@@ -230,7 +230,7 @@ const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
     console.log(`
 ╔══════════════════════════════════════════╗
-║   VishwakarmaMatrimony API Server             ║
+║   VishwakarmaVevahaMatrimony API Server             ║
 ║   Port   : ${PORT}                          ║
 ║   Mode   : ${process.env.NODE_ENV || 'development'}                  ║
 ║   Health : https://vishwakarmavevaha.com/health ║

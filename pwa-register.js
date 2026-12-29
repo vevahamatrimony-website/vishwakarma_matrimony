@@ -1,5 +1,5 @@
 // ============================================================
-// VishwakarmaMatrimony PWA Registration
+// VishwakarmaVevahaMatrimony PWA Registration
 // Registers the service worker and exposes install() for "Add to Home Screen"
 // ============================================================
 (function () {

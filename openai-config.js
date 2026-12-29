@@ -1,5 +1,5 @@
 
-// OpenRouter Configuration for VishwakarmaMatrimony AI Assistant
+// OpenRouter Configuration for VishwakarmaVevahaMatrimony AI Assistant
 
 // OpenRouter connection test
 async function testOpenRouterConnection() {
@@ -37,7 +37,7 @@ const aiServices = {
                     'Authorization': `Bearer ${apiKey}`,
                     'Content-Type': 'application/json',
                     'HTTP-Referer': 'https://vishwakarmavevaha.com',
-                    'X-Title': 'VishwakarmaMatrimony Message Assistant'
+                    'X-Title': 'VishwakarmaVevahaMatrimony Message Assistant'
                 },
                 body: JSON.stringify({
                     model: 'google/gemma-3-12b-it:free',
@@ -110,7 +110,7 @@ const aiServices = {
                     'Authorization': `Bearer ${apiKey}`,
                     'Content-Type': 'application/json',
                     'HTTP-Referer': 'https://vishwakarmavevaha.com',
-                    'X-Title': 'VishwakarmaMatrimony Compatibility Assistant'
+                    'X-Title': 'VishwakarmaVevahaMatrimony Compatibility Assistant'
                 },
                 body: JSON.stringify({
                     model: 'mistralai/mistral-small-3.2-24b-instruct:free',

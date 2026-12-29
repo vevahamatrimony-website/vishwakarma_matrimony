@@ -536,8 +536,8 @@ function startMobileOtpCountdown() {
     }, 1000);
 }
 
-// vishwakarmamatrimony Frontend Logic
-console.log('vishwakarmamatrimony website loaded successfully!');
+// VishwakarmaVevahaMatrimony Frontend Logic
+console.log('VishwakarmaVevahaMatrimony website loaded successfully!');
 
 // currentStep is already declared at the top of the file
 
@@ -1347,13 +1347,13 @@ function createSuggestionDropdown(searchInput) {
         {
             icon: 'fas fa-info-circle',
             text: 'About us',
-            subtitle: 'Learn more about vishwakarmamatrimony',
+            subtitle: 'Learn more about VishwakarmaVevahaMatrimony',
             action: () => window.location.href = 'about.html'
         },
         {
             icon: 'fas fa-envelope',
             text: 'Contact us',
-            subtitle: 'Get in touch with vishwakarmamatrimony',
+            subtitle: 'Get in touch with VishwakarmaVevahaMatrimony',
             action: () => window.location.href = 'contact.html'
         }
     ];
